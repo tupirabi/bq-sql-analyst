@@ -1,6 +1,13 @@
 import typer
+from rich.console import Console
+from rich.syntax import Syntax
+
+from bq_sql_analyst.llm import MockLLM
+from bq_sql_analyst.prompt import build_prompt
+from bq_sql_analyst.schema import load_schema
 
 app = typer.Typer()
+console = Console()
 
 
 @app.callback()
@@ -12,6 +19,24 @@ def callback():
 def version():
     """Print version."""
     typer.echo("bq-sql-analyst 0.1.0")
+
+
+@app.command()
+def ask(
+    question: str = typer.Argument(..., help="Natural language question"),
+    schema_path: str = typer.Option(..., "--schema", "-s", help="Path to schema YAML"),
+):
+    """Generate SQL from question + schema (Level 1)."""
+
+    schema = load_schema(schema_path)
+
+    prompt = build_prompt(question, schema)
+
+    llm = MockLLM()
+    sql = llm.generate_sql(prompt)
+
+    console.print(Syntax(sql, "sql", word_wrap=True))
+
 
 if __name__ == "__main__":
     app()

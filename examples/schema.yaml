@@ -1,0 +1,7 @@
+tables:
+  - name: analytics.events
+    columns:
+      - { name: event_date, type: DATE }
+      - { name: user_id, type: STRING }
+      - { name: country, type: STRING }
+      - { name: event_name, type: STRING }
