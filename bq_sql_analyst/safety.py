@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import sqlglot
+from sqlglot.errors import ParseError
+
 FORBIDDEN_KEYWORDS = [
     "DELETE",
     "UPDATE",
@@ -30,3 +33,10 @@ def ensure_limit(sql: str, default_limit: int = 1000) -> str:
 
     sql = sql.strip().rstrip(";")
     return f"{sql}\nLIMIT {default_limit}"
+
+
+def assert_valid_sql(sql: str) -> None:
+    try:
+        sqlglot.parse_one(sql, dialect="bigquery")
+    except ParseError as e:
+        raise SafetyError(f"Invalid BigQuery SQL: {e}") from e
