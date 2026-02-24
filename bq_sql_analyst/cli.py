@@ -1,14 +1,17 @@
 import typer
 
-app = typer.Typer(no_args_is_help=True)
+app = typer.Typer()
+
+
+@app.callback()
+def callback():
+    """Spec-aware natural language to BigQuery SQL (with safety checks)."""
+
 
 @app.command()
-def version() -> None:
+def version():
     """Print version."""
     typer.echo("bq-sql-analyst 0.1.0")
 
-def main() -> None:
-    app()
-
 if __name__ == "__main__":
-    main()
+    app()
