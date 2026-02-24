@@ -1,0 +1,27 @@
+[tool.poetry]
+name = "bq-sql-analyst"
+version = "0.1.0"
+description = "Spec-aware natural language to BigQuery SQL (with safety checks)"
+packages = [{ include = "bq_sql_analyst" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.12"
+typer = "^0.12.3"
+pydantic = "^2.8.2"
+pyyaml = "^6.0.2"
+rich = "^13.7.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.2"
+ruff = "^0.6.9"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
