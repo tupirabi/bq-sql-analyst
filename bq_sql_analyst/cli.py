@@ -4,9 +4,13 @@ from rich.syntax import Syntax
 
 from bq_sql_analyst.llm import MockLLM
 from bq_sql_analyst.prompt import build_prompt
-from bq_sql_analyst.safety import assert_safe, ensure_limit
+from bq_sql_analyst.safety import (
+    assert_allowed_tables,
+    assert_safe,
+    assert_valid_sql,
+    ensure_limit,
+)
 from bq_sql_analyst.schema import load_schema
-from bq_sql_analyst.safety import assert_safe, ensure_limit, assert_valid_sql
 
 app = typer.Typer()
 console = Console()
@@ -40,6 +44,7 @@ def ask(
     sql = ensure_limit(sql)
     assert_safe(sql)
     assert_valid_sql(sql)
+    assert_allowed_tables(sql, schema)
 
     console.print(Syntax(sql, "sql", word_wrap=True))
 

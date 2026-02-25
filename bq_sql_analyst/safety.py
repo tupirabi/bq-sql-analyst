@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import sqlglot
+from sqlglot import exp
 from sqlglot.errors import ParseError
+from bq_sql_analyst.models import SchemaSpec
 
 FORBIDDEN_KEYWORDS = [
     "DELETE",
@@ -40,3 +42,21 @@ def assert_valid_sql(sql: str) -> None:
         sqlglot.parse_one(sql, dialect="bigquery")
     except ParseError as e:
         raise SafetyError(f"Invalid BigQuery SQL: {e}") from e
+
+
+def assert_allowed_tables(sql: str, schema: SchemaSpec) -> None:
+    parsed = sqlglot.parse_one(sql, dialect="bigquery")
+
+    referenced_tables = {
+        table.sql(dialect="bigquery")
+        for table in parsed.find_all(exp.Table)
+    }
+
+    allowed_tables = {t.name for t in schema.tables}
+
+    unknown_tables = referenced_tables - allowed_tables
+
+    if unknown_tables:
+        raise SafetyError(
+            f"Query references unknown tables: {', '.join(unknown_tables)}"
+        )
