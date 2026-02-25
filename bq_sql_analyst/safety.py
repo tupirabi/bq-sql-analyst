@@ -85,24 +85,46 @@ def assert_allowed_columns(sql: str, schema: SchemaSpec) -> None:
             parts.append(column.text("table"))
         return ".".join(parts) if parts else (column.table or None)
 
+    def _single_from_table(parsed_sql: exp.Expression) -> str | None:
+        """If query has exactly one table in FROM, return its full name."""
+        tables = [
+            t.sql(dialect="bigquery")
+            for t in parsed_sql.find_all(exp.Table)
+            if not isinstance(t.parent, exp.TableAlias)
+        ]
+        # Exclude subquery aliases - for simplicity, use tables from FROM
+        from_tables = []
+        for select in parsed_sql.find_all(exp.Select):
+            from_ = select.args.get("from")
+            if from_ and from_.this:
+                tbl = from_.this
+                if isinstance(tbl, exp.Table):
+                    from_tables.append(tbl.sql(dialect="bigquery"))
+                elif isinstance(tbl, exp.Alias) and isinstance(tbl.this, exp.Table):
+                    from_tables.append(tbl.this.sql(dialect="bigquery"))
+        return from_tables[0] if len(from_tables) == 1 else None
+
     referenced_columns = [
         (_column_table_name(column), column.name)
         for column in parsed.find_all(exp.Column)
     ]
 
+    single_table = _single_from_table(parsed)
+
     errors = []
 
     for table_alias, col_name in referenced_columns:
-        # If no explicit table qualifier, allow for now
-        if not table_alias:
+        # Resolve unqualified columns when query has single table
+        table = table_alias or single_table
+        if not table:
+            continue  # Ambiguous, allow for now
+
+        if table not in table_columns:
+            errors.append(f"{table}.{col_name}")
             continue
 
-        if table_alias not in table_columns:
-            errors.append(f"{table_alias}.{col_name}")
-            continue
-
-        if col_name not in table_columns[table_alias]:
-            errors.append(f"{table_alias}.{col_name}")
+        if col_name not in table_columns[table]:
+            errors.append(f"{table}.{col_name}")
 
     if errors:
         raise SafetyError(

@@ -4,6 +4,7 @@ from rich.syntax import Syntax
 
 from bq_sql_analyst.llm import MockLLM
 from bq_sql_analyst.prompt import build_prompt
+from bq_sql_analyst.repair import repair_sql
 from bq_sql_analyst.safety import (
     assert_allowed_columns,
     assert_allowed_tables,
@@ -42,6 +43,7 @@ def ask(
     llm = MockLLM()
     sql = llm.generate_sql(prompt)
 
+    sql = repair_sql(sql, schema, llm.generate_sql)
     sql = ensure_limit(sql)
     assert_safe(sql)
     assert_valid_sql(sql)
