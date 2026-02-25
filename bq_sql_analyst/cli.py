@@ -5,6 +5,7 @@ from rich.syntax import Syntax
 from bq_sql_analyst.llm import MockLLM
 from bq_sql_analyst.prompt import build_prompt
 from bq_sql_analyst.safety import (
+    assert_allowed_columns,
     assert_allowed_tables,
     assert_safe,
     assert_valid_sql,
@@ -45,6 +46,7 @@ def ask(
     assert_safe(sql)
     assert_valid_sql(sql)
     assert_allowed_tables(sql, schema)
+    assert_allowed_columns(sql, schema)
 
     console.print(Syntax(sql, "sql", word_wrap=True))
 
