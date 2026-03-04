@@ -1,0 +1,12 @@
+question: 'DAU by country for last 30 days'
+schema_path: 'examples/schema.yaml'
+
+constraints:
+  require_limit: true
+  default_limit: 200
+  date_range_days: 30
+  date_column: 'event_date'
+
+required_columns:
+  - name: 'country'
+  - name: 'dau'
