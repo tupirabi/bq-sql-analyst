@@ -25,7 +25,8 @@ def validate_sql(
     schema: SchemaSpec,
     spec: Optional[QuerySpec] = None,
 ) -> None:
-    sql = ensure_limit(sql)
+    default_limit = spec.constraints.default_limit if spec else 1000
+    sql = ensure_limit(sql, default_limit=default_limit)
 
     assert_safe(sql)
     assert_valid_sql(sql)
@@ -48,7 +49,8 @@ def repair_sql(
     for _ in range(MAX_RETRIES + 1):
         try:
             validate_sql(sql, schema, spec=spec)
-            return ensure_limit(sql)
+            default_limit = spec.constraints.default_limit if spec else 1000
+            return ensure_limit(sql, default_limit=default_limit)
 
         except SafetyError as e:
             error_message = str(e)
