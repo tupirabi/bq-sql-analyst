@@ -1,11 +1,19 @@
 cases:
   - name: simple_select
     question: 'Select user_id from analytics.events'
-    expected_contains:
-      - 'user_id'
-      - 'analytics.events'
 
-  - name: limit_enforced
+    expected_tables:
+      - analytics.events
+
+    expected_columns:
+      - user_id
+
+    require_limit: true
+
+  - name: count_users
     question: 'Count users'
-    expected_contains:
-      - 'LIMIT'
+
+    expected_columns:
+      - user_count
+
+    require_limit: true

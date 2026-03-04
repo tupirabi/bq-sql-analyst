@@ -28,6 +28,6 @@ class MockLLM:
         if "user_id" in question and "analytics.events" in question:
             return "SELECT user_id FROM analytics.events LIMIT 1000"
         if "count" in question and "user" in question:
-            return "SELECT COUNT(*) FROM analytics.events LIMIT 1000"
+            return "SELECT COUNT(*) AS user_count FROM analytics.events LIMIT 1000"
 
         return "SELECT 1 AS ok LIMIT 1000"
