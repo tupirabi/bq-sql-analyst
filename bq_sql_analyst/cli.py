@@ -2,6 +2,7 @@ import typer
 from rich.console import Console
 from rich.syntax import Syntax
 
+from bq_sql_analyst.eval import run_eval
 from bq_sql_analyst.llm import MockLLM
 from bq_sql_analyst.prompt import build_prompt
 from bq_sql_analyst.repair import repair_sql
@@ -21,6 +22,15 @@ console = Console()
 @app.callback()
 def callback():
     """Spec-aware natural language to BigQuery SQL (with safety checks)."""
+
+
+@app.command()
+def eval(
+    schema_path: str = typer.Option(..., "--schema", "-s"),
+    cases_path: str = typer.Option(..., "--cases", "-c"),
+):
+    """Run golden evaluation cases."""
+    run_eval(schema_path, cases_path)
 
 
 @app.command()

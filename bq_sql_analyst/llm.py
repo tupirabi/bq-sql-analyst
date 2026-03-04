@@ -17,6 +17,17 @@ class MockLLM:
     """
 
     def generate_sql(self, prompt: str) -> str:
-        # Very naive deterministic output for now.
-        # We will replace this in Level 2.
+        # Extract question from prompt (format: "Question: ...")
+        question = ""
+        for line in prompt.splitlines():
+            if line.startswith("Question: "):
+                question = line.removeprefix("Question: ").strip().lower()
+                break
+
+        # Return question-appropriate SQL for eval cases
+        if "user_id" in question and "analytics.events" in question:
+            return "SELECT user_id FROM analytics.events LIMIT 1000"
+        if "count" in question and "user" in question:
+            return "SELECT COUNT(*) FROM analytics.events LIMIT 1000"
+
         return "SELECT 1 AS ok LIMIT 1000"

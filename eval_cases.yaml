@@ -1,0 +1,11 @@
+cases:
+  - name: simple_select
+    question: 'Select user_id from analytics.events'
+    expected_contains:
+      - 'user_id'
+      - 'analytics.events'
+
+  - name: limit_enforced
+    question: 'Count users'
+    expected_contains:
+      - 'LIMIT'
