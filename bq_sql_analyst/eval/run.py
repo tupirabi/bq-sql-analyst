@@ -15,8 +15,8 @@ from bq_sql_analyst.repair import repair_sql
 def run_eval(schema_path: str, cases_path: str) -> None:
     schema = load_schema(schema_path)
 
-    cases_data = yaml.safe_load(Path(cases_path).read_text())
-    cases = cases_data["cases"]
+    cases_data = yaml.safe_load(Path(cases_path).read_text(encoding="utf-8")) or {}
+    cases = cases_data.get("cases", [])
 
     llm = MockLLM()
 

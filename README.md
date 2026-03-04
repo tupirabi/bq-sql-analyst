@@ -10,6 +10,7 @@ Spec-aware natural language to BigQuery SQL (with safety checks).
 - [Project goals](#project-goals)
 - [Architecture](#architecture)
 - [Usage](#usage)
+- [Eval workflow](#eval-workflow)
 - [Example configs](#example-configs)
 - [Installation](#installation)
 - [Development](#development)
@@ -72,12 +73,13 @@ flowchart TD
 
 Invoke via `poetry run bq-analyst` (or `bq-analyst` if installed globally).
 
-| Command      | Description                          |
-| ------------ | ------------------------------------ |
-| `ask`        | Generate SQL from a natural language question and schema |
-| `ask-spec`   | Generate SQL from a spec (required columns, constraints) |
-| `eval`       | Run golden test cases against the pipeline |
-| `version`    | Print version                        |
+| Command           | Description                          |
+| ----------------- | ------------------------------------ |
+| `ask`             | Generate SQL from a natural language question and schema |
+| `ask-spec`        | Generate SQL from a spec (required columns, constraints) |
+| `eval`            | Run golden test cases against the pipeline |
+| `promote-failures`| Promote captured failures into eval cases |
+| `version`         | Print version                        |
 
 ---
 
@@ -146,9 +148,43 @@ poetry run bq-analyst eval \
   --cases examples/eval_cases.yaml
 ```
 
+---
+
+### `promote-failures`
+
+Promotes captured eval failures from `eval_dataset/failures.yaml` into the target eval cases file. Run after `eval` when failures occur.
+
+**Options**
+
+| Option    | Short | Required | Description              |
+| --------- | ----- | -------- | ------------------------ |
+| `--cases` | `-c`  | Yes      | Path to eval cases YAML  |
+
+**Example**
+
+```bash
+poetry run bq-analyst promote-failures --cases examples/eval_cases.yaml
+```
+
+---
+
+## Eval workflow
+
+1. Run `eval` — failures are recorded to `eval_dataset/failures.yaml`
+2. Run `promote-failures` — append failures as new cases to your eval file
+3. Improve the model or prompts to pass the new cases
+4. Repeat
+
 ## Example configs
 
-Sample YAML files in `examples/` used by the commands above.
+Sample YAML files used by the commands above.
+
+| Path                         | Description                          |
+| ---------------------------- | ------------------------------------ |
+| `examples/schema.yaml`       | Allowed tables and columns           |
+| `examples/spec.yaml`         | Query spec for `ask-spec`            |
+| `examples/eval_cases.yaml`   | Golden test cases for `eval`        |
+| `eval_dataset/failures.yaml` | Captured failures (auto-populated)  |
 
 ### schema.yaml
 
