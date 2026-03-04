@@ -2,6 +2,7 @@ import typer
 from rich.console import Console
 from rich.syntax import Syntax
 
+from bq_sql_analyst.cost import estimate_cost
 from bq_sql_analyst.eval import run_eval
 from bq_sql_analyst.llm import MockLLM
 from bq_sql_analyst.prompts import build_prompt, build_prompt_from_spec
@@ -28,6 +29,9 @@ def ask(
     question: str = typer.Argument(..., help="Natural language question"),
     schema_path: str = typer.Option(..., "--schema", "-s"),
     verbose: bool = typer.Option(False, "--verbose", "-v", help="Print debug info"),
+    estimate_cost_flag: bool = typer.Option(
+        False, "--estimate-cost", "-e", help="Run BigQuery dry-run to estimate bytes scanned"
+    ),
 ):
     """Generate SQL from question + schema."""
     schema = load_schema(schema_path)
@@ -51,11 +55,19 @@ def ask(
         console.print()
         console.print("[bold]Validation results:[/bold] passed")
 
+    if estimate_cost_flag:
+        bytes_scanned = estimate_cost(sql)
+        mb = bytes_scanned / (1024 * 1024)
+        console.print(f"\nEstimated bytes scanned: {mb:.1f} MB")
+
 
 @app.command()
 def ask_spec(
     spec_path: str = typer.Option(..., "--spec", "-p"),
     verbose: bool = typer.Option(False, "--verbose", "-v", help="Print debug info"),
+    estimate_cost_flag: bool = typer.Option(
+        False, "--estimate-cost", "-e", help="Run BigQuery dry-run to estimate bytes scanned"
+    ),
 ):
     """Generate SQL from spec definition."""
     spec = load_spec(spec_path)
@@ -79,6 +91,11 @@ def ask_spec(
     if verbose:
         console.print()
         console.print("[bold]Validation results:[/bold] passed")
+
+    if estimate_cost_flag:
+        bytes_scanned = estimate_cost(sql)
+        mb = bytes_scanned / (1024 * 1024)
+        console.print(f"\nEstimated bytes scanned: {mb:.1f} MB")
 
 
 @app.command()
