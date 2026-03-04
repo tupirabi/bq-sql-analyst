@@ -5,10 +5,11 @@ from pathlib import Path
 import yaml
 
 from bq_sql_analyst.eval.ast import extract_columns, extract_tables, has_limit
+from bq_sql_analyst.eval.dataset import record_failure
+from bq_sql_analyst.io import load_schema
 from bq_sql_analyst.llm import MockLLM
 from bq_sql_analyst.prompts import build_prompt
 from bq_sql_analyst.repair import repair_sql
-from bq_sql_analyst.io import load_schema
 
 
 def run_eval(schema_path: str, cases_path: str) -> None:
@@ -54,5 +55,6 @@ def run_eval(schema_path: str, cases_path: str) -> None:
         else:
             print(f"[FAIL] {case['name']}")
             print("Generated SQL:", sql)
+            record_failure(case["question"], sql)
 
     print(f"\nSummary: {passed}/{total} passed")
