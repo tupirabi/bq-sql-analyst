@@ -1,3 +1,5 @@
+"""SQL AST extraction for evaluation."""
+
 from __future__ import annotations
 
 import sqlglot

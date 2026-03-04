@@ -1,4 +1,4 @@
-from bq_sql_analyst.spec import load_spec
+from bq_sql_analyst.io import load_spec
 
 
 def test_load_spec(tmp_path):

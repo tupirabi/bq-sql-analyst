@@ -1,6 +1,6 @@
 import pytest
 
-from bq_sql_analyst.safety import SafetyError, assert_safe, ensure_limit
+from bq_sql_analyst.validation import SafetyError, assert_safe, ensure_limit
 
 
 def test_forbidden_statement():

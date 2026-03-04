@@ -1,7 +1,7 @@
 import pytest
 
 from bq_sql_analyst.models import ColumnSpec, SchemaSpec, TableSpec
-from bq_sql_analyst.safety import SafetyError, assert_allowed_columns
+from bq_sql_analyst.validation import SafetyError, assert_allowed_columns
 
 
 def test_allowed_column_passes():

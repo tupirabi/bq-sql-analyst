@@ -1,7 +1,6 @@
 from __future__ import annotations
 
-from bq_sql_analyst.models import SchemaSpec
-from bq_sql_analyst.spec import QuerySpec
+from bq_sql_analyst.models import QuerySpec, SchemaSpec
 
 
 def build_prompt_from_spec(spec: QuerySpec, schema: SchemaSpec) -> str:

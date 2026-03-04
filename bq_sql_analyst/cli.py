@@ -4,11 +4,9 @@ from rich.syntax import Syntax
 
 from bq_sql_analyst.eval import run_eval
 from bq_sql_analyst.llm import MockLLM
-from bq_sql_analyst.prompt import build_prompt
-from bq_sql_analyst.prompt_spec import build_prompt_from_spec
+from bq_sql_analyst.prompts import build_prompt, build_prompt_from_spec
 from bq_sql_analyst.repair import repair_sql
-from bq_sql_analyst.schema import load_schema
-from bq_sql_analyst.spec import load_spec
+from bq_sql_analyst.io import load_schema, load_spec
 
 app = typer.Typer()
 console = Console()

@@ -4,9 +4,9 @@ from pathlib import Path
 
 import yaml
 
-from bq_sql_analyst.models import SchemaSpec
+from bq_sql_analyst.models import QuerySpec
 
 
-def load_schema(path: str) -> SchemaSpec:
+def load_spec(path: str) -> QuerySpec:
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    return SchemaSpec.model_validate(data)
+    return QuerySpec.model_validate(data)

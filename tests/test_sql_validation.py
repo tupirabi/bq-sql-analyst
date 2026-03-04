@@ -1,6 +1,6 @@
 import pytest
 
-from bq_sql_analyst.safety import SafetyError, assert_valid_sql
+from bq_sql_analyst.validation import SafetyError, assert_valid_sql
 
 
 def test_valid_sql():

@@ -1,8 +1,7 @@
 import pytest
 
-from bq_sql_analyst.safety import SafetyError
-from bq_sql_analyst.spec import QuerySpec, RequiredColumn
-from bq_sql_analyst.spec_validate import assert_required_columns
+from bq_sql_analyst.models import QuerySpec, RequiredColumn
+from bq_sql_analyst.validation import SafetyError, assert_required_columns
 
 
 def test_required_columns_pass():

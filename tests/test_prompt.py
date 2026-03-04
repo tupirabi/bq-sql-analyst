@@ -1,5 +1,5 @@
 from bq_sql_analyst.models import ColumnSpec, SchemaSpec, TableSpec
-from bq_sql_analyst.prompt import build_prompt
+from bq_sql_analyst.prompts import build_prompt
 
 
 def test_prompt_contains_schema():

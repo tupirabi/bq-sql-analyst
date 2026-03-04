@@ -2,19 +2,16 @@ from __future__ import annotations
 
 from typing import Callable, Optional
 
-from bq_sql_analyst.models import SchemaSpec
-from bq_sql_analyst.safety import (
+from bq_sql_analyst.models import QuerySpec, SchemaSpec
+from bq_sql_analyst.validation import (
     SafetyError,
     assert_allowed_columns,
     assert_allowed_tables,
+    assert_date_filter_present,
+    assert_required_columns,
     assert_safe,
     assert_valid_sql,
     ensure_limit,
-)
-from bq_sql_analyst.spec import QuerySpec
-from bq_sql_analyst.spec_validate import (
-    assert_date_filter_present,
-    assert_required_columns,
 )
 
 MAX_RETRIES = 2

@@ -3,8 +3,8 @@ from __future__ import annotations
 import sqlglot
 from sqlglot import exp
 
-from bq_sql_analyst.safety import SafetyError
-from bq_sql_analyst.spec import QuerySpec
+from bq_sql_analyst.models import QuerySpec
+from bq_sql_analyst.validation.safety import SafetyError
 
 
 def assert_required_columns(sql: str, spec: QuerySpec) -> None:

@@ -1,4 +1,4 @@
-from bq_sql_analyst.schema import load_schema
+from bq_sql_analyst.io import load_schema
 
 
 def test_schema_load(tmp_path):
