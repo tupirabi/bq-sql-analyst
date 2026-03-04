@@ -1,1 +1,4 @@
-cases: []
+cases:
+  - question: "DAU by device"
+    generated_sql: "SELECT device, COUNT(DISTINCT user_id) AS dau FROM analytics.events"
+

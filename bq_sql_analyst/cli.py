@@ -4,6 +4,7 @@ from rich.syntax import Syntax
 
 from bq_sql_analyst.cost import estimate_cost
 from bq_sql_analyst.eval import run_eval
+from bq_sql_analyst.eval.dataset import promote_failures as promote_failures_impl
 from bq_sql_analyst.llm import MockLLM
 from bq_sql_analyst.prompts import build_prompt, build_prompt_from_spec
 from bq_sql_analyst.repair import repair_sql
@@ -105,6 +106,14 @@ def eval(
 ):
     """Run golden evaluation cases."""
     run_eval(schema_path, cases_path)
+
+
+@app.command("promote-failures")
+def promote_failures(
+    cases_path: str = typer.Option(..., "--cases", "-c", help="Path to eval cases YAML"),
+):
+    """Promote failed eval cases into the main dataset."""
+    promote_failures_impl(cases_path)
 
 
 if __name__ == "__main__":
