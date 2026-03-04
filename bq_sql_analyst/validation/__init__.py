@@ -1,5 +1,6 @@
 """SQL validation and safety checks."""
 
+from bq_sql_analyst.validation.result import ValidationResult
 from bq_sql_analyst.validation.safety import (
     SafetyError,
     assert_allowed_columns,
@@ -15,6 +16,7 @@ from bq_sql_analyst.validation.spec_validate import (
 
 __all__ = [
     "SafetyError",
+    "ValidationResult",
     "assert_allowed_columns",
     "assert_allowed_tables",
     "assert_date_filter_present",
