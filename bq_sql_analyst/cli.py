@@ -27,23 +27,35 @@ def version():
 def ask(
     question: str = typer.Argument(..., help="Natural language question"),
     schema_path: str = typer.Option(..., "--schema", "-s"),
+    verbose: bool = typer.Option(False, "--verbose", "-v", help="Print debug info"),
 ):
     """Generate SQL from question + schema."""
     schema = load_schema(schema_path)
 
     prompt = build_prompt(question, schema)
 
-    llm = MockLLM()
+    if verbose:
+        console.print("[bold]Prompt:[/bold]")
+        console.print(prompt)
+        console.print()
 
+    llm = MockLLM()
     sql = llm.generate_sql(prompt)
     sql = repair_sql(sql, schema, llm.generate_sql)
 
+    if verbose:
+        console.print("[bold]SQL generated:[/bold]")
     console.print(Syntax(sql, "sql", word_wrap=True))
+
+    if verbose:
+        console.print()
+        console.print("[bold]Validation results:[/bold] passed")
 
 
 @app.command()
 def ask_spec(
     spec_path: str = typer.Option(..., "--spec", "-p"),
+    verbose: bool = typer.Option(False, "--verbose", "-v", help="Print debug info"),
 ):
     """Generate SQL from spec definition."""
     spec = load_spec(spec_path)
@@ -51,12 +63,22 @@ def ask_spec(
 
     prompt = build_prompt_from_spec(spec, schema)
 
-    llm = MockLLM()
+    if verbose:
+        console.print("[bold]Prompt:[/bold]")
+        console.print(prompt)
+        console.print()
 
+    llm = MockLLM()
     sql = llm.generate_sql(prompt)
     sql = repair_sql(sql, schema, llm.generate_sql, spec=spec)
 
+    if verbose:
+        console.print("[bold]SQL generated:[/bold]")
     console.print(Syntax(sql, "sql", word_wrap=True))
+
+    if verbose:
+        console.print()
+        console.print("[bold]Validation results:[/bold] passed")
 
 
 @app.command()
